@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)http://127.0.0.1:5500/My%20first%20HTML%F0%9F%92%96.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>My first HTML💖</title>
+    <style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial;
+
+    /* layered heart colors */
+    background: radial-gradient(circle at center, #ffb6c1 10%, transparent 11%) center/100% 100% no-repeat,
+                radial-gradient(circle at center, #ff8fab 20%, transparent 21%) center/100% 100% no-repeat,
+                radial-gradient(circle at center, #ff5c8a 30%, transparent 31%) center/100% 100% no-repeat,
+                radial-gradient(circle at center, #ff2e63 40%, transparent 41%) center/100% 100% no-repeat,
+                radial-gradient(circle at center, #ff1744 50%, transparent 51%) center/100% 100% no-repeat,
+                #ff4d6d;
+
+    animation: zoomHeart 6s ease-in-out infinite;
+}
+
+/* zoom animation */
+@keyframes zoomHeart {
+    0% {
+        background-size: 1000% 1000%;
+    }
+    50% {
+        background-size: 150% 150%;
+    }
+    100% {
+        background-size: 1000% 1000%;
+    }
+}
+        .page {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column; /* IMPORTANT */
+    text-align: center;
+}
+
+        .active {
+            display: flex;
+        }
+.card {
+    background: #f3cdeb;
+    padding: 100px;
+    border-radius: 20px;
+    width: 300px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+
+    display: flex;              /* IMPORTANT */
+    flex-direction: column;     /* stack items */
+    align-items: center;        /* center horizontally */
+    justify-content: center;    /* center vertically inside card */
+    text-align: center;
+}
+
+       input {
+    padding: 15px;
+    width: 90%;
+    margin: 10px;
+    text-align: center;
+}
+
+button {
+    padding: 10px 50px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+        button:hover {
+            background: #e63950;
+        }
+
+        .msg {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        /* gallery layout */
+.gallery {
+    width: 340px;
+}
+
+.film-page {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* background decorations */
+.bg-decor {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+
+/* balloons */
+.balloon {
+    position: absolute;
+    font-size: 40px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.b1 { left: 10%; top: 80%; }
+.b2 { left: 25%; top: 85%; }
+.b3 { left: 50%; top: 80%; }
+.b4 { left: 70%; top: 85%; }
+.b5 { left: 85%; top: 80%; }
+
+/* bear + cat */
+.bear {
+    position: absolute;
+    font-size: 60px;
+    left: 10%;
+    top: 20%;
+    animation: float 3s ease-in-out infinite;
+}
+
+.cat {
+    position: absolute;
+    font-size: 60px;
+    right: 10%;
+    top: 25%;
+    animation: float 3.5s ease-in-out infinite;
+}
+
+/* hearts */
+.heart, .heart2 {
+    position: absolute;
+    font-size: 35px;
+    animation: float 5s ease-in-out infinite;
+}
+
+.heart { left: 40%; top: 10%; }
+.heart2 { left: 60%; top: 15%; }
+
+/* film strip container */
+.film-strip {
+    display: flex;
+    gap: 12px;
+    padding: 15px;
+    background: rgba(0,0,0,0.25);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* film frame images */
+.film-strip {
+    display: flex;
+    gap: 12px;
+    padding: 15px;
+    background: rgba(0,0,0,0.25);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+
+    /* IMPORTANT FOR ANIMASTION */
+    width: max-content;
+    animation: slideRight 12s linear infinite;
+}
+
+/* film frame style */
+.film-strip img {
+    width: 500px;
+    height: 500px;
+    object-fit: cover;
+
+    border: 6px solid white;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+/* SLIDE RIGHT LOOP */
+@keyframes slideRight {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+    </style>
+</head>
+<body>
+<!-- LOGIN PAGE -->
+<div id="page1" class="page active">
+    <div class="card">
+        <h1>Login 💌</h1>
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <br>
+        <button onclick="checkName()">Enter</button>
+        <p id="loginMsg" class="msg"></p>
+    </div>
+</div>
+
+<!-- QUIZ -->
+<div id="page2" class="page">
+    <div class="card">
+        <img src="./My first HTML💖_files/giphy.gif" height="100" alt="yahoooo">
+        <h2>Let me test you🎮</h2>
+
+        <p>Favorite color?</p>
+        <input type="text" id="q1">
+
+        <p>My hobby?</p>
+        <input type="text" id="q2">
+
+        <p>My recent craving?</p>
+        <input type="text" id="q3">
+
+        <button onclick="checkQuiz()">Submit</button>
+        <p id="quizMsg" class="msg"></p>
+    </div>
+</div>
+
+<!-- POEM -->
+<div id="page3" class="page">
+    <div class="card">
+        <img src="./My first HTML💖_files/listen.gif" height="100" alt="Listen to my heart">
+        <audio controls="" loop="">
+            <source src="BEOMGYU (TXT) - you! (Original LANY).mp3" type="audio/mpeg">
+        </audio>
+        <h2>Always,you💖</h2>
+        <pr>
+            it was never loud<br>
+            no sudden spark<br>
+            no crashing moment<br>
+            that changed everything<br>
+            just you<br>
+            slowly becoming<br>
+            my favorite part of every day<br>
+            without asking<br>
+            without trying<br>
+            <br>
+            i’ve met a thousand faces<br>
+            heard a thousand names<br>
+            but none of them<br>
+            ever felt like home<br>
+            <br>
+            like you do<br>
+            <br>
+            and now it’s clear<br>
+            in the simplest way—<br>
+            if anyone ever asks me<br>
+            what love looks like<br>
+            <br>
+            i won’t need to think<br>
+            <br>
+            it’s you💖
+            <br>
+        </pr>
+        <br> 
+        <button onclick="nextPage(4)">Continue</button>
+    </div>
+</div>
+
+<!-- END -->
+<div id="page4" class="page">
+    <div class="card">
+        <img src="./My first HTML💖_files/flower.gif" height="100" alt="For you">
+
+        <h2>from the heart 💝</h2>
+        <p>
+            
+  I just want to tell you that you are truly beautiful, kind, and someone I see as wife material, my ideal girl in every way that matters to me.
+  Thank you for your patience, understanding, love, and care, especially during times when I become distant or avoidant.<br><br>
+
+  I’m sorry for that, even when I know it can feel draining, yet you still don’t give up on me. I don’t take that for granted.
+  One day, I hope I can learn to open up more and express what I feel instead of shutting down.<br><br>
+
+  I will treasure every single moment we’ve shared because everything we have means so much to me.
+  When we don’t communicate, everything feels heavier and lonelier, and it reminds me how important you are in my life.<br><br>
+
+  I appreciate your effort, your presence, and the way you continue to care for me even when things are not easy between us.<br><br>
+
+  I also want you to know that I want to wake up every day thinking that I have you waiting for me, someone I can look forward to, someone who makes everything feel lighter just by being there.
+
+        </p>
+
+        <button onclick="nextPage(5)">Next 💖</button>
+    </div>
+</div>
+
+<!-- COURT -->
+<div id="page5" class="page">
+    <div class="card">
+        <img src="Man_wearing_baseball_cap_holding…_202605071846.jpeg" height="250" alt="yahoooo">
+        <br>
+        <h2>Final question💌</h2>
+        <p>Can I court you?</p>
+        <button onclick="nextPage(6)">Yes 💖</button>
+        <button onclick="answerNo()">No 😞
+        </button>
+
+        <p id="courtMsg" class="msg"></p>
+    </div>
+</div>
+
+
+<!-- PAGE 6 -->
+<div id="page6" class="page">
+    <div class="film-page">
+
+        <div class="bg-decor">
+            <div class="balloon b1">🎈</div>
+            <div class="balloon b2">🎈</div>
+            <div class="balloon b3">🎈</div>
+            <div class="balloon b4">🎈</div>
+            <div class="balloon b5">🎈</div>
+
+            <div class="bear">🐻</div>
+            <div class="cat">🐱</div>
+            <div class="heart">💖</div>
+            <div class="heart2">💗</div>
+        </div>
+
+        <div class="film-strip">
+            <img src="./My first HTML💖_files/667027529_737282329378696_47403099374276436_n.jpg">
+            <img src="./My first HTML💖_files/678310587_1590430222048545_571759372970230116_n.jpg">
+            <img src="./My first HTML💖_files/679011655_1618522892588024_7008056219995425805_n.jpg">
+            <img src="./My first HTML💖_files/680334732_1299365122136226_8893045665057013920_n.jpg">
+            <img src="./My first HTML💖_files/684860455_1414653190696253_2022551622135973323_n.jpg">
+        </div>
+
+        <button onclick="nextPage(1)">Restart 💌</button>
+
+    </div>
+</div>
+
+<script>
+    
+// LOGIN
+function checkName() {
+    let name = document.getElementById("nameInput").value.trim().toLowerCase();
+    let msg = document.getElementById("loginMsg");
+    const validName = "jamaica flestado";
+
+    // Compare input with valid name
+    if (name === validName) {
+        msg.style.color = "green";
+        msg.textContent = "Welcome 💖";
+        // Proceed to next page after 1 second
+        setTimeout(() => nextPage(2), 1000);
+    } else {
+        msg.style.color = "red";
+        msg.textContent = "Access denied ❌ You cannot proceed!";
+    }
+}
+
+// QUIZ
+function checkQuiz() {
+    let q1 = document.getElementById("q1").value.toLowerCase();
+    let q2 = document.getElementById("q2").value.toLowerCase();
+    let q3 = document.getElementById("q3").value.trim();
+    let msg = document.getElementById("quizMsg");
+
+    if (
+        q1 === "black" &&
+        (q2 === "sleep" || q2 === "coding" || q2 === "sleep or coding") &&
+        q3 == "Halo-Halo"
+    ) {
+        msg.style.color = "green";
+        msg.textContent = "Correct! Level Complete 🎉";
+        setTimeout(() => nextPage(3), 1000);
+    } else {
+        msg.style.color = "red";
+        msg.textContent = "Wrong answers 😞 Try again!";
+    }
+}
+
+
+// COURT
+function answerNo() {
+    document.getElementById("courtMsg").textContent = "Aww, it's ok 😞";
+}
+
+function answerYes() {
+    document.getElementById("courtMsg").textContent = "I knew you would say yes 😍";
+    setTimeout(() => nextPage(5), 1500);
+}
+
+// NAVIGATION
+function nextPage(num) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page" + num).classList.add("active");
+}
+function nextPage(num) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page" + num).classList.add("active");
+}
+
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	} 
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body></html>
